@@ -1,0 +1,69 @@
+[
+  {
+    "id": "trading-agents",
+    "name": "TradingAgents",
+    "owner": "TauricResearch",
+    "github": "https://github.com/TauricResearch/TradingAgents",
+    "url": "http://localhost:8001",
+    "healthPath": "/",
+    "streamPath": "/run/stream",
+    "provider": "Anthropic",
+    "model": "claude-opus-4-8",
+    "hasLiveUI": true
+  },
+  {
+    "id": "daily-stock-analysis",
+    "name": "daily_stock_analysis",
+    "owner": "ZhuLinsen",
+    "github": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "url": "http://localhost:8002",
+    "healthPath": "/",
+    "provider": "OpenAI",
+    "model": "gpt-5.4",
+    "hasLiveUI": true
+  },
+  {
+    "id": "vibe-trading",
+    "name": "Vibe-Trading",
+    "owner": "HKUDS",
+    "github": "https://github.com/HKUDS/Vibe-Trading",
+    "url": "http://localhost:8003",
+    "healthPath": "/",
+    "provider": "DeepSeek",
+    "model": "deepseek-chat",
+    "hasLiveUI": true
+  },
+  {
+    "id": "quantdinger",
+    "name": "QuantDinger",
+    "owner": "brokermr810",
+    "github": "https://github.com/brokermr810/QuantDinger",
+    "url": "http://localhost:8004",
+    "healthPath": "/",
+    "provider": "Google",
+    "model": "gemini-2.5-pro",
+    "hasLiveUI": true
+  },
+  {
+    "id": "ai-trader",
+    "name": "AI-Trader",
+    "owner": "HKUDS",
+    "github": "https://github.com/HKUDS/AI-Trader",
+    "url": "http://localhost:8005",
+    "healthPath": "/",
+    "provider": "Anthropic",
+    "model": "claude-sonnet-4-6",
+    "hasLiveUI": true
+  },
+  {
+    "id": "scientific-agent-skills",
+    "name": "scientific-agent-skills",
+    "owner": "K-Dense-AI",
+    "github": "https://github.com/K-Dense-AI/scientific-agent-skills",
+    "url": null,
+    "healthPath": null,
+    "provider": "n/a",
+    "model": "n/a",
+    "hasLiveUI": false
+  }
+]

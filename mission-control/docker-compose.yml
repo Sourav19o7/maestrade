@@ -1,0 +1,67 @@
+# Mission Control — hub + independently-LLM'd services.
+# The hub depends on NOTHING: it comes up even if every service is down and
+# simply reports their status. Each service loads its OWN env file so LLMs are
+# configured independently. Real .env files are gitignored; ship .env.example.
+
+services:
+  # ---- Hub (always comes up) ----
+  hub-backend:
+    build: ./hub/backend
+    environment:
+      - PORT=4000
+      - MANIFEST_PATH=/manifest/services.config.json
+    volumes:
+      - ./hub/services.config.json:/manifest/services.config.json:ro
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+  hub-frontend:
+    build: ./hub/frontend
+    depends_on:
+      - hub-backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  # ---- Services (each independent; hub shows "down" if absent) ----
+  trading-agents:
+    build: ./services/trading-agents
+    env_file:
+      - ./services/trading-agents/.env
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  daily-stock-analysis:
+    build: ./services/daily-stock-analysis
+    env_file:
+      - ./services/daily-stock-analysis/.env
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+
+  vibe-trading:
+    build: ./services/vibe-trading
+    env_file:
+      - ./services/vibe-trading/.env
+    ports:
+      - "8003:8003"
+    restart: unless-stopped
+
+  ai-trader:
+    build: ./services/ai-trader
+    env_file:
+      - ./services/ai-trader/.env
+    ports:
+      - "8005:8005"
+    restart: unless-stopped
+
+  # quantdinger ships its own compose (Postgres + Redis + Vue UI). Fold it in
+  # via `include:` or its GHCR image — see services/quantdinger/README.md.
+  # It should map its web UI to host port 8004 and load
+  # ./services/quantdinger/.env for its independent LLM config.
+
+# To include QuantDinger's upstream compose, uncomment and point at your clone:
+# include:
+#   - ../QuantDinger/docker-compose.yml

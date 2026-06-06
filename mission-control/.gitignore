@@ -1,0 +1,12 @@
+# Never commit real keys — only .env.example files are tracked.
+services/*/.env
+**/.env
+!**/.env.example
+
+node_modules
+dist
+.DS_Store
+.vite
+
+# Upstream repos cloned into service build contexts, if any.
+services/*/upstream/
